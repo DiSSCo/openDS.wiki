@@ -22,12 +22,87 @@ We are focusing on data modelling, ontology and validation work. Along with that
 
 A WikiBase [tool](https://tools.dissco.tech/) that is configured to create an abstraction of the DiSSCo data model. We are looking into various data classes within the DiSSCo use cases and exploring items and properties. This tool will be used to create the schema for various Digital Objects. [Background reading](https://github.com/DiSSCo/openDS/blob/master/data-model/data-model-intro.md) on opends data model --this page shows our initial thinking about opends which is evolving at the moment.
 
-[This SPARQL-Query](http://dissco-mf.bgbm.org:8181/w/index.php?title=Project:Type_Complete_Query&action=raw) is used to extract the abstract vocabulary definitions and groups them for each section. Based on that query, [this NodeJS script](https://github.com/DiSSCo/ODS_rdf_validator/blob/main/build_shex_pipeline/build_shex_schema.js) builds [Shape Expressions](http://shex.io/) which serve to describe and semantically validate the shape of an OpenDS object.
+[This SPARQL-Query](http://dissco-mf.bgbm.org:8181/w/index.php?title=Project:Type_Complete_Query&action=raw) is used to extract the abstract vocabulary definitions and groups them for each section. Based on that query, [this NodeJS script](https://github.com/DiSSCo/ODS_rdf_validator/blob/main/build_shex_pipeline/build_shex_schema.js) builds [Shape Expressions](http://shex.io/) (ShEx) which serve to describe and semantically validate the shape of an OpenDS object.
 (TODO: update the link to the SPARQL-Query)
 
-The latest Shex schema is found here: https://nsidr.org/objects/20.5000.1025/SemanticODSShexSchema?payload=ods_schema
+The latest ShEx schema is found here: https://nsidr.org/objects/20.5000.1025/SemanticODSShexSchema?payload=ods_schema
 
 ### ODS Ontology ### 
+
+Based on the abstract definitions in the modelling framework, the current ShEx schema is:
+<details>
+  <summary>Click to see ShEx</summary>
+
+```
+PREFIX ods: <http://github.com/hardistyar/openDS/ods-ontology/terms/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+start = @<OdsShape>
+<authoritativeShape> {
+(    ods:midsLevel xsd:integer mininclusive 0 maxinclusive 3;
+      ods:curatedObjectID xsd:string;
+      ods:institution xsd:string;
+      ods:institutionCode xsd:string;
+      ods:materialType xsd:string?;
+      ods:name xsd:string?)
+}
+<imagesShape> {
+(    ods:imageURI xsd:string;
+      ods:imageWidth xsd:integer?;
+      ods:imageHeight xsd:integer?;
+      ods:colorSpace xsd:string?;
+      ods:iccProfileName xsd:string?;
+      ods:xResolution xsd:integer?;
+      ods:yResolution xsd:integer?;
+      ods:creator xsd:string?;
+      ods:imageResultionUnit xsd:string?;
+      ods:imageSizeUnit xsd:string?)
+}
+<OdsShape> {
+(    ods:authoritative @<authoritativeShape>;
+      ods:images @<imagesShape>{0,};
+      ods:identifier xsd:string?)
+}
+```
+</details>
+
+An example DigitalSpecimen in JSON-ld serialization matching the ShEx schema above would be [view on nsidr.org](https://nsidr.org/#objects/20.5000.1025/14aaa71caea47abad2eb):
+<details>
+  <summary>Click to see DigitalSpecimen</summary>
+
+```json
+{
+  "id": "20.5000.1025/14aaa71caea47abad2eb",
+  "@context": [
+    {
+      "ods": "http://github.com/hardistyar/openDS/ods-ontology/terms/"
+    },
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "@type": "ods:DigitalSpecimen",
+  "ods:authoritative": {
+    "ods:midsLevel": 1,
+    "ods:curatedObjectID": "https://id.senckenberg.de/object/sesam-699726",
+    "ods:institution": "https://ror.org/01wz97s39",
+    "ods:institutionCode": "FR",
+    "ods:materialType": "Dry - pinned",
+    "ods:name": "Hieracium kuekenthalianum subsp. kuekenthalianum Zahn"
+  },
+  "ods:images": {
+    "ods:imageURI": "https://search.senckenberg.de/pix/preview/sesam/32/63648.jpg",
+    "ods:imageWidth": 6547,
+    "ods:imageHeight": 9584,
+    "ods:imageSizeUnit": "pixel",
+    "ods:colorSpace": "",
+    "ods:iccProfileName": "",
+    "ods:xResolution": 0,
+    "ods:yResolution": 0,
+    "ods.imageResolutionUnit": "pixel",
+    "ods:creator": ""
+  }
+}
+```
+</details>
 
 TODO: Add ontology work details or links 
 
