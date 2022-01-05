@@ -20,7 +20,12 @@ We are focusing on data modelling, ontology and validation work. Along with that
 
 ### Data modelling framework ###   
 
-A WikiBase [tool](https://tools.dissco.tech/) that is configured to create an abstraction of the DiSSCo data model. We are looking into various data classes within the DiSSCo use cases and exploring items and properties. This tool will be used to create the schema for various Digital Objects. [Background reading](https://github.com/DiSSCo/openDS/blob/master/data-model/data-model-intro.md) on opends data model --this page shows our initial thinking about opends which is evolving at the moment. 
+A WikiBase [tool](https://tools.dissco.tech/) that is configured to create an abstraction of the DiSSCo data model. We are looking into various data classes within the DiSSCo use cases and exploring items and properties. This tool will be used to create the schema for various Digital Objects. [Background reading](https://github.com/DiSSCo/openDS/blob/master/data-model/data-model-intro.md) on opends data model --this page shows our initial thinking about opends which is evolving at the moment.
+
+[This SPARQL-Query](http://dissco-mf.bgbm.org:8181/w/index.php?title=Project:Type_Complete_Query&action=raw) is used to extract the abstract vocabulary definitions and groups them for each section. Based on that query, [this NodeJS script](https://github.com/DiSSCo/ODS_rdf_validator/blob/main/build_shex_pipeline/build_shex_schema.js) builds [Shape Expressions](http://shex.io/) which serve to describe and semantically validate the shape of an OpenDS object.
+(TODO: update the link to the SPARQL-Query)
+
+The latest Shex schema is found here: https://nsidr.org/objects/20.5000.1025/SemanticODSShexSchema?payload=ods_schema
 
 ### ODS Ontology ### 
 
