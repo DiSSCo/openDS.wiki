@@ -25,6 +25,9 @@ A WikiBase [tool](https://tools.dissco.tech/) that is configured to create an ab
 [This SPARQL-Query](http://dissco-mf.bgbm.org:8181/w/index.php?title=Project:Type_Complete_Query&action=raw) is used to extract the abstract vocabulary definitions and groups them for each section. Based on that query, [this NodeJS script](https://github.com/DiSSCo/ODS_rdf_validator/blob/main/build_shex_pipeline/build_shex_schema.js) builds [Shape Expressions](http://shex.io/) (ShEx) which serve to describe and semantically validate the shape of an OpenDS object.
 (TODO: update the link to the SPARQL-Query)
 
+The pipeline described above is visualized in the following graphic:
+![Shex schema pipeline](https://github.com/DiSSCo/openDS/raw/master/images/shex_schema_pipeline.drawio.png)
+
 The latest ShEx schema is found here: https://nsidr.org/objects/20.5000.1025/SemanticODSShexSchema?payload=ods_schema
 
 ### ODS Ontology ### 
